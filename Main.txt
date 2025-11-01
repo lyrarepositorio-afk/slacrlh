@@ -1,0 +1,408 @@
+-- by shelby 
+local args = {
+    [1] = "Really black"
+}
+
+game:GetService("ReplicatedStorage").Remotes.ChangeBodyColor:FireServer(unpack(args))
+
+pcall(function()
+    local args = {
+        [1] = {
+            [1] = 123662386366959, -- Torso
+            [2] = 72400495865987, -- Perna Esquerda 
+            [3] = 126276012366391, -- Perna Direita 
+            [4] = 133033016033140, -- Braço Direito
+            [5] = 115549388884240, -- Braço Esquerdo 
+            [6] = 0
+        }
+    }
+
+    game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(unpack(args))
+
+    local Players = game:GetService("Players")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local UserInputService = game:GetService("UserInputService")
+    local StarterGui = game:GetService("StarterGui")
+
+    local LocalPlayer = Players.LocalPlayer
+    local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+    if not Humanoid then return end
+
+    local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+    local WearRemote = Remotes:WaitForChild("Wear")
+    local WearShirtRemote = Remotes:WaitForChild("WearShirt")
+    local WearPantsRemote = Remotes:WaitForChild("WearPants")
+
+    local Desc = Humanoid:GetAppliedDescription()
+    for _, accessory in ipairs(Desc:GetAccessories(true)) do
+        if accessory.AssetId then
+            WearRemote:InvokeServer(accessory.AssetId)
+        end
+    end
+
+    local accessoriesToWear = {
+        31101391,
+        51352983,
+    }
+    for _, id in ipairs(accessoriesToWear) do
+        WearRemote:InvokeServer(id)
+    end
+
+    local shirtsToWear = {16261158335}
+    local pantsToWear = {16261159931}
+    for _, id in ipairs(shirtsToWear) do
+        WearShirtRemote:InvokeServer(id)
+    end
+    for _, id in ipairs(pantsToWear) do
+        WearPantsRemote:InvokeServer(id)
+    end
+
+    local animate = Character:WaitForChild("Animate")
+
+    -- Primeira Tool: Ellernate
+    local tool1 = Instance.new("Tool")
+    tool1.Name = "Ellernate"
+    tool1.RequiresHandle = false
+    tool1.CanBeDropped = false
+    tool1.TextureId = "rbxassetid://135150784688651"
+    tool1.Parent = LocalPlayer:WaitForChild("Backpack")
+
+    local equipped1 = false
+    local selectedAnimation1 = {id = 102099218491789}
+    local active1 = {}
+    local remote1 = ReplicatedStorage:WaitForChild("RE"):WaitForChild("1Gu1nSound1s")
+    local soundId1 = 72309034860335
+    local volume1 = 0.75
+
+    local function playEmote1()
+        pcall(function()
+            local track = Humanoid:PlayEmoteAndGetAnimTrackById(selectedAnimation1.id)
+            if track then
+                track.Looped = true
+                track.Priority = Enum.AnimationPriority.Action
+                active1[selectedAnimation1.id] = track
+                track.Stopped:Connect(function()
+                    active1[selectedAnimation1.id] = nil
+                end)
+            end
+        end)
+    end
+
+    local function playLocalSound1(parent)
+        pcall(function()
+            local sound = Instance.new("Sound")
+            sound.SoundId = "rbxassetid://"..soundId1
+            sound.Volume = volume1
+            sound.Parent = parent
+            sound:Play()
+            sound.Ended:Connect(function()
+                sound:Destroy()
+            end)
+        end)
+    end
+
+    tool1.Equipped:Connect(function() 
+        equipped1 = true 
+    end)
+    
+    tool1.Unequipped:Connect(function() 
+        equipped1 = false 
+    end)
+
+    UserInputService.InputBegan:Connect(function(input, gpe)
+        if not equipped1 or gpe then return end
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            playEmote1()
+            if remote1 then
+                pcall(function()
+                    remote1:FireServer(Character.HumanoidRootPart, soundId1, volume1)
+                end)
+            end
+            playLocalSound1(Character.HumanoidRootPart)
+        end
+    end)
+
+    local char = LocalPlayer.Character
+    local animate = char:WaitForChild("Animate")
+    local humanoid = char:WaitForChild("Humanoid")
+
+    for _, track in ipairs(humanoid:GetPlayingAnimationTracks()) do
+        pcall(function()
+            track:Stop()
+            track:Destroy()
+        end)
+    end
+
+    animate.walk.WalkAnim.AnimationId   = "http://www.roblox.com/asset/?id=0"
+    animate.run.RunAnim.AnimationId     = "http://www.roblox.com/asset/?id=0"
+    animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=0"
+    animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=0"
+    animate.jump.JumpAnim.AnimationId   = "http://www.roblox.com/asset/?id=0"
+    animate.fall.FallAnim.AnimationId   = "http://www.roblox.com/asset/?id=0"
+    animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=0"
+
+    humanoid.Jump = false
+
+    animate.walk.WalkAnim.AnimationId   = "http://www.roblox.com/asset/?id=121350640829746"
+    animate.run.RunAnim.AnimationId     = "http://www.roblox.com/asset/?id=121350640829746"
+    animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=135425213693488"
+    animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=135579638960045"
+    animate.jump.JumpAnim.AnimationId   = "http://www.roblox.com/asset/?id=104108770420406"
+    animate.fall.FallAnim.AnimationId   = "http://www.roblox.com/asset/?id=104108770420406"
+    animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=421121499"
+
+    humanoid.Jump = false
+
+    StarterGui:SetCore("SendNotification", {
+        Title = "Ellernate",
+        Text = "By Rick",
+        Icon = "rbxassetid://135150784688651",
+        Duration = 8,
+        Button1 = "OK"
+    })
+end)
+
+-- Segunda Tool: Ban Hammer (com mesma textura do Ellernate)
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local StarterGui = game:GetService("StarterGui")
+local RunService = game:GetService("RunService")
+
+local LocalPlayer = Players.LocalPlayer
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+if not Humanoid then return end
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local WearRemote = Remotes:WaitForChild("Wear")
+
+-- Sistema de Bug Player
+local buggedPlayers = {}
+local bugConnections = {}
+
+local function bugPlayer(targetPlayer)
+    local Remote = ReplicatedStorage:FindFirstChild("RE") and ReplicatedStorage.RE:FindFirstChild("1Gu1n")
+    if not Remote then return end
+    if not targetPlayer or not targetPlayer.Character then return end
+    
+    local playerName = targetPlayer.Name
+    if buggedPlayers[playerName] then
+        if bugConnections[playerName] then
+            bugConnections[playerName]:Disconnect()
+            bugConnections[playerName] = nil
+        end
+        buggedPlayers[playerName] = nil
+        return false
+    end
+    
+    buggedPlayers[playerName] = true
+    bugConnections[playerName] = RunService.Stepped:Connect(function()
+        local target = Players:FindFirstChild(playerName)
+        if not target or not target.Character or not target.Character:FindFirstChild("HumanoidRootPart") then
+            if bugConnections[playerName] then
+                bugConnections[playerName]:Disconnect()
+                bugConnections[playerName] = nil
+            end
+            buggedPlayers[playerName] = nil
+            return
+        end
+        
+        local crazyVector = Vector3.new(
+            math.random(1e10000, 1e10000),
+            math.random(1e10000, 1e10000),
+            math.random(1e10000, 1e10000)
+        )
+        
+        local args = {
+            [1] = target.Character.HumanoidRootPart,
+            [2] = target.Character.HumanoidRootPart,
+            [3] = crazyVector,
+            [4] = target.Character.HumanoidRootPart.Position,
+            [5] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("MuzzleEffect"),
+            [6] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("HitEffect"),
+            [7] = 3000,
+            [8] = 3000,
+            [9] = { [1] = false },
+            [10] = {
+                [1] = 10000,
+                [2] = Vector3.new(3000, 3000, 3000),
+                [3] = BrickColor.new(29),
+                [4] = 0.05,
+                [5] = Enum.Material.SmoothPlastic,
+                [6] = 0.05
+            },
+            [11] = true,
+            [12] = false
+        }
+        
+        Remote:FireServer(unpack(args))
+    end)
+    return true
+end
+
+-- Adicionar accessory
+pcall(function()
+    WearRemote:InvokeServer(15250101792)
+end)
+
+-- Sistema de animação e som para a segunda tool
+local selectedAnimation2 = {id = 139707883040856}
+local active2 = {}
+local remote2 = ReplicatedStorage:WaitForChild("RE"):WaitForChild("1Gu1nSound1s")
+local soundId2 = 96354959748895
+local volume2 = 0.95
+
+local function playEmote2()
+    pcall(function()
+        local track = Humanoid:PlayEmoteAndGetAnimTrackById(selectedAnimation2.id)
+        if track then
+            track.Looped = true
+            track.Priority = Enum.AnimationPriority.Action
+            active2[selectedAnimation2.id] = track
+            track.Stopped:Connect(function()
+                active2[selectedAnimation2.id] = nil
+            end)
+        end
+    end)
+end
+
+local function playLocalSound2(parent)
+    pcall(function()
+        local sound = Instance.new("Sound")
+        sound.SoundId = "rbxassetid://"..soundId2
+        sound.Volume = volume2
+        sound.Parent = parent
+        sound:Play()
+        sound.Ended:Connect(function()
+            sound:Destroy()
+        end)
+    end)
+end
+
+-- Criação da Segunda Tool: Ban Hammer (com mesma textura do Ellernate)
+local tool2 = Instance.new("Tool")
+tool2.Name = "Ban Hammer"
+tool2.RequiresHandle = false
+tool2.CanBeDropped = false
+tool2.TextureId = "rbxassetid://135150784688651"  -- Mesma textura do Ellernate
+tool2.Parent = LocalPlayer:WaitForChild("Backpack")
+
+local function getPlayerFromMouse(mouse)
+    local target = mouse.Target
+    if not target then return nil end
+    local character = target.Parent
+    while character and not character:FindFirstChild("Humanoid") do
+        character = character.Parent
+    end
+    if character and character:FindFirstChild("Humanoid") then
+        return Players:GetPlayerFromCharacter(character)
+    end
+    return nil
+end
+
+tool2.Equipped:Connect(function()
+    local mouse = LocalPlayer:GetMouse()
+    
+    mouse.Button1Down:Connect(function()
+        -- Tocar animação e som
+        playEmote2()
+        if remote2 then
+            pcall(function()
+                remote2:FireServer(Character.HumanoidRootPart, soundId2, volume2)
+            end)
+        end
+        playLocalSound2(Character.HumanoidRootPart)
+        
+        -- Verificar se clicou em um jogador para bugar
+        local targetPlayer = getPlayerFromMouse(mouse)
+        if targetPlayer and targetPlayer ~= LocalPlayer then
+            local isNowBugged = bugPlayer(targetPlayer)
+            
+            if isNowBugged then
+                StarterGui:SetCore("SendNotification", {
+                    Title = "Ban Hammer",
+                    Text = "Bugando: " .. targetPlayer.Name,
+                    Duration = 3
+                })
+            else
+                StarterGui:SetCore("SendNotification", {
+                    Title = "Ban Hammer",
+                    Text = "Desbugado: " .. targetPlayer.Name,
+                    Duration = 3
+                })
+            end
+        end
+    end)
+end)
+
+-- Comandos do chat
+LocalPlayer.Chatted:Connect(function(message)
+    local msg = message:lower()
+    if msg == "/stopallbugs" then
+        for _, connection in pairs(bugConnections) do
+            if connection then connection:Disconnect() end
+        end
+        bugConnections = {}
+        buggedPlayers = {}
+        StarterGui:SetCore("SendNotification", {
+            Title = "Acabo",
+            Text = "Todos os bugs foram parados",
+            Duration = 3
+        })
+    elseif msg == "/buggedlist" then
+        local count = 0
+        local names = ""
+        for name in pairs(buggedPlayers) do 
+            count = count + 1 
+            if names == "" then
+                names = name
+            else
+                names = names .. ", " .. name
+            end
+        end
+        StarterGui:SetCore("SendNotification", {
+            Title = "Bug System",
+            Text = "Jogadores bugados: " .. count .. "\n" .. (names == "" and "Nenhum" or names),
+            Duration = 5
+        })
+    elseif msg:sub(1, 5) == "/bug " then
+        local targetName = msg:sub(6)
+        local targetPlayer = Players:FindFirstChild(targetName)
+        if targetPlayer then
+            local isNowBugged = bugPlayer(targetPlayer)
+            StarterGui:SetCore("SendNotification", {
+                Title = "Bug System",
+                Text = isNowBugged and "Bugando: " .. targetName or "Já estava bugado: " .. targetName,
+                Duration = 3
+            })
+        end
+    elseif msg:sub(1, 7) == "/unbug " then
+        local targetName = msg:sub(8)
+        local targetPlayer = Players:FindFirstChild(targetName)
+        if targetPlayer and buggedPlayers[targetName] then
+            if bugConnections[targetName] then
+                bugConnections[targetName]:Disconnect()
+                bugConnections[targetName] = nil
+            end
+            buggedPlayers[targetName] = nil
+            StarterGui:SetCore("SendNotification", {
+                Title = "Bug System",
+                Text = "Desbugado: " .. targetName,
+                Duration = 3
+            })
+        end
+    end
+end)
+
+Players.PlayerRemoving:Connect(function(leavingPlayer)
+    local playerName = leavingPlayer.Name
+    if bugConnections[playerName] then
+        bugConnections[playerName]:Disconnect()
+        bugConnections[playerName] = nil
+    end
+    if buggedPlayers[playerName] then
+        buggedPlayers[playerName] = nil
+    end
+end)
